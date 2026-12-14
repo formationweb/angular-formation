@@ -1,4 +1,4 @@
-import { Component, input, model, output, signal } from "@angular/core";
+import { Component, computed, input, model, output, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
 @Component({
@@ -12,7 +12,7 @@ import { FormsModule } from "@angular/forms";
             <p>Vide</p>
         }
         <ul>
-            @for (name of names() ; track name) {
+            @for (name of namesFiltered() ; track name) {
                 <li>
                     {{ $index }} - {{ name }}
                 </li>
@@ -29,7 +29,9 @@ export class Search {
     readonly userName = model.required<string>() // valeur en entrée, lecture/écriture
     readonly onSearch = output<string>()
     protected readonly names = signal(['ana', 'ben', 'jim'])
-
+    protected readonly namesFiltered = computed(() => {
+        return this.names().filter(name => name.includes(this.userName()))
+    })
 
     search() {
         this.onSearch.emit(this.userName())
