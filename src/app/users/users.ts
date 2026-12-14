@@ -1,11 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { UserCard } from './user-card';
 import { User } from '../core/interfaces/user';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-users',
   templateUrl: './users.html',
-  imports: [UserCard],
+  imports: [UserCard, FormsModule],
 })
 export class Users {
   protected readonly users = signal<User[]>([
@@ -240,4 +241,12 @@ export class Users {
       },
     },
   ]);
+  protected readonly extSelected = signal('')
+  protected readonly extensions  = signal(['tv', 'biz', 'io', 'me'])
+  protected readonly usersFiltered = computed(() => {
+    if (!this.extSelected()) {
+      return this.users()
+    }
+    return this.users().filter(user => user.email.endsWith(this.extSelected()))
+  })
 }
