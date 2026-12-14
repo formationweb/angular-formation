@@ -2,11 +2,12 @@ import { Component, computed, signal } from '@angular/core';
 import { UserCard } from './user-card';
 import { User } from '../core/interfaces/user';
 import { FormsModule } from '@angular/forms';
+import { Loader } from '../atomics/loader';
 
 @Component({
   selector: 'app-users',
   templateUrl: './users.html',
-  imports: [UserCard, FormsModule],
+  imports: [UserCard, FormsModule, Loader],
 })
 export class Users {
   protected readonly users = signal<User[]>([
