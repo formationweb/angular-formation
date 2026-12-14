@@ -13,7 +13,7 @@ import { FormsModule } from "@angular/forms";
         }
         <ul>
             @for (name of namesFiltered() ; track name) {
-                <li>
+                <li [class]="{ red: $odd, green: $even }" class="bold">
                     {{ $index }} - {{ name }}
                 </li>
             }
@@ -21,8 +21,22 @@ import { FormsModule } from "@angular/forms";
                 <p>Vide</p>
             }
         </ul>
+        <div [style]="{ color: 'green', fontWeight: 'bold' }">
+
+        </div>
     `,
-    imports: [FormsModule]
+    imports: [FormsModule],
+    styles: `
+        .red {
+            color: red;
+        }
+        .green {
+            color: green;
+        }
+        .bold {
+            font-weight: bold;
+        }
+    `
 })
 export class Search {
     //readonly userName = input.required<string>() // valeur en entrée, lecture seule

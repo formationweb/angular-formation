@@ -8,5 +8,11 @@
  </select>
 
 @for (u of usersFiltered() ; track u.id) {
-     <app-user-card [user]="u" />
+     <app-user-card [user]="u">
+          <header>un titre</header>
+          <footer>pied de carte</footer>
+          <div>
+               dfieo
+          </div>
+     </app-user-card>
 }
