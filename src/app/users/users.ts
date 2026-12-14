@@ -3,11 +3,12 @@ import { UserCard } from './user-card';
 import { User } from '../core/interfaces/user';
 import { FormsModule } from '@angular/forms';
 import { Loader } from '../atomics/loader';
+import { PluralPipe } from '../core/pipes/plural';
 
 @Component({
   selector: 'app-users',
   templateUrl: './users.html',
-  imports: [UserCard, FormsModule, Loader],
+  imports: [UserCard, FormsModule, Loader, PluralPipe],
 })
 export class Users {
   protected readonly users = signal<User[]>([
