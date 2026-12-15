@@ -7,7 +7,7 @@ import { filter, fromEvent, map } from 'rxjs';
     <div #zone style="height: 300px; border: 1px solid">Bougez la souris ici</div>
     <p>X : {{ position().x }} / Y : {{ position().y }}</p>
     @if (hot()) {
-        <p>Zone !</p>
+        <p>Zone</p>
     }
   `,
 })

@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { Component, computed, ElementRef, inject, resource, signal, viewChildren } from '@angular/core';
 import { UserCard } from './user-card';
 import { User } from '../core/interfaces/user';
 import { FormsModule } from '@angular/forms';
@@ -6,6 +6,8 @@ import { Loader } from '../atomics/loader';
 import { PluralPipe } from '../core/pipes/plural';
 import { Opacity } from '../atomics/opacity';
 import { UserService } from '../core/services/user';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { httpResource } from '@angular/common/http';
 
 @Component({
   selector: 'app-users',
@@ -29,12 +31,18 @@ export class Users {
   protected readonly el = computed<ElementRef<HTMLDivElement> | undefined>(() => this.cardEls()[this.indexSelected()])
   protected readonly indexError = computed(() => !this.el())
 
+  // protected readonly usersList = rxResource({
+  //    stream: () => {
+  //      return this.userService.fetchAllUsers()
+  //    }
+  // })
+
+  //protected readonly usersList = httpResource<User[]>(() => 'https://jsonplaceholder.typicode.com/users')
+
   constructor() {
-    this.userService.fetchAllUsers().subscribe(() => {
-
-    })
+    this.userService.fetchAllUsers().subscribe()
   }
-
+  
   listenOpacity(opacity: number) {
     console.log(opacity)
   }
