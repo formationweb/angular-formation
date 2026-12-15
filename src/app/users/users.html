@@ -1,5 +1,7 @@
  <h1>{{ 'Utilisateur' | plural:usersFiltered().length }}</h1>
 
+ <app-opacity [opacity]="0.5" (onChange)="listenOpacity($event)" />
+
  <select [(ngModel)]="extSelected">
      <option value="">Tous</option>
      @for (ext of extensions() ; track ext) {

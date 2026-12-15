@@ -4,11 +4,12 @@ import { User } from '../core/interfaces/user';
 import { FormsModule } from '@angular/forms';
 import { Loader } from '../atomics/loader';
 import { PluralPipe } from '../core/pipes/plural';
+import { Opacity } from '../atomics/opacity';
 
 @Component({
   selector: 'app-users',
   templateUrl: './users.html',
-  imports: [UserCard, FormsModule, Loader, PluralPipe],
+  imports: [UserCard, FormsModule, Loader, PluralPipe, Opacity],
 })
 export class Users {
   protected readonly users = signal<User[]>([
@@ -251,4 +252,8 @@ export class Users {
     }
     return this.users().filter(user => user.email.endsWith(this.extSelected()))
   })
+
+  listenOpacity(opacity: number) {
+    console.log(opacity)
+  }
 }
