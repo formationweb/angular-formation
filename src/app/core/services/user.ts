@@ -1,14 +1,19 @@
-import { Injectable, Service, signal } from '@angular/core';
+import { computed, Injectable, Service, signal } from '@angular/core';
 import { User } from '../interfaces/user';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-    users = signal<User[]>([])
+    private _users = signal<User[]>([])
+    private _nameSearch = signal('')
+    usersSearched = computed(() => {
+        return this._users().filter(user => user.name.includes(this._nameSearch()))
+    })
+    users = this._users.asReadonly()
 
     fetchAllUsers() {
-        this.users.set([
+        this._users.set([
         {
             id: 1,
             name: 'Leanne Graham',
@@ -240,5 +245,9 @@ export class UserService {
             },
         },
         ])
+    }
+
+    setNameSearch(name: string) {
+         this._nameSearch.set(name)
     }
 }

@@ -14,7 +14,7 @@ import { UserService } from '../core/services/user';
 })
 export class Users {
   private userService = inject(UserService)
-  protected readonly users = this.userService.users
+  protected readonly users = this.userService.usersSearched
 
   protected readonly extSelected = signal('')
   protected readonly extensions  = signal(['tv', 'biz', 'io', 'me'])

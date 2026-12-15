@@ -1,5 +1,6 @@
-import { Component, computed, input, model, output, signal } from "@angular/core";
+import { Component, computed, inject, input, model, output, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { UserService } from "../core/services/user";
 
 @Component({
     selector: 'app-search',
@@ -39,6 +40,8 @@ import { FormsModule } from "@angular/forms";
     `
 })
 export class Search {
+    private userService = inject(UserService)
+
     //readonly userName = input.required<string>() // valeur en entrée, lecture seule
     readonly userName = model.required<string>() // valeur en entrée, lecture/écriture
     readonly onSearch = output<string>()
@@ -49,5 +52,6 @@ export class Search {
 
     search() {
         this.onSearch.emit(this.userName())
+        this.userService.setNameSearch(this.userName())
     }
 }
