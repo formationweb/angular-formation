@@ -3,17 +3,17 @@ import { Component, signal } from "@angular/core";
 import { Navbar } from "./navbar/navbar";
 import { Users } from "./users/users";
 import { DatePipe, UpperCasePipe } from "@angular/common";
+import { RouterOutlet } from '@angular/router';
 
 @Component({
     selector: 'app-root',
     template: `
-        <h1>{{ title() | uppercase }}</h1>
-        {{ now() | date:'short':'GMT+2' }}
-        <app-navbar />
-        <app-users />
+        <!-- <h1>{{ title() | uppercase }}</h1>
+        {{ now() | date:'short':'GMT+2' }} -->
+        <router-outlet />
         <!-- <app-draw /> -->
     `,
-    imports: [Navbar, Users, UpperCasePipe, DatePipe, Draw]
+    imports: [Navbar, Users, UpperCasePipe, DatePipe, Draw, RouterOutlet]
 })
 export class App {
     protected readonly title = signal('Mon App')
