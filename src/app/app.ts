@@ -1,3 +1,4 @@
+import { Draw } from './draw';
 import { Component, signal } from "@angular/core";
 import { Navbar } from "./navbar/navbar";
 import { Users } from "./users/users";
@@ -10,8 +11,9 @@ import { DatePipe, UpperCasePipe } from "@angular/common";
         {{ now() | date:'short':'GMT+2' }}
         <app-navbar />
         <app-users />
+        <!-- <app-draw /> -->
     `,
-    imports: [Navbar, Users, UpperCasePipe, DatePipe]
+    imports: [Navbar, Users, UpperCasePipe, DatePipe, Draw]
 })
 export class App {
     protected readonly title = signal('Mon App')
