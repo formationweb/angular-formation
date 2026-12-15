@@ -9,14 +9,22 @@
      }
  </select>
 
+<input type="number" [(ngModel)]="indexSelected">
+@if (indexError()) {
+     <p>Index invalide</p>
+}
+<button (click)="scrollToUser()">Scroll To user</button>
+
 <app-loader [loading]="false">
      @for (u of usersFiltered() ; track u.id) {
-          <app-user-card [user]="u">
-               <header>un titre</header>
-               <footer>pied de carte</footer>
-               <div>
-                    dfieo
-               </div>
-          </app-user-card>
+          <div #cardRef>
+               <app-user-card [user]="u">
+                    <header>un titre</header>
+                    <footer>pied de carte</footer>
+                    <div>
+                         dfieo
+                    </div>
+               </app-user-card>
+          </div>
      }
 </app-loader>
