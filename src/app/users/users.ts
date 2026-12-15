@@ -30,7 +30,9 @@ export class Users {
   protected readonly indexError = computed(() => !this.el())
 
   constructor() {
-    this.userService.fetchAllUsers()
+    this.userService.fetchAllUsers().subscribe(() => {
+
+    })
   }
 
   listenOpacity(opacity: number) {

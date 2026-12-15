@@ -11,9 +11,9 @@ import { Mouse } from './mouse';
     template: `
         <!-- <h1>{{ title() | uppercase }}</h1>
         {{ now() | date:'short':'GMT+2' }} -->
-        <!-- <router-outlet /> -->
+        <router-outlet />
         <!-- <app-draw /> -->
-         <app-mouse />
+         <!-- <app-mouse /> -->
     `,
     imports: [Navbar, Users, UpperCasePipe, DatePipe, Draw, RouterOutlet, Mouse]
 })
