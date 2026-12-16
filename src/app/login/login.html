@@ -1,25 +1,23 @@
-<form (submit)="login(formRef)" #formRef="ngForm">
+<form (submit)="login()" [formGroup]="form">
 
-    @if (formRef.invalid && formRef.submitted) {
-        <p>Formulaire invalide</p>
-        @if (emailField.hasError('required')) {
+    @if (form.invalid && submitting()) {
+       <p>Formulaire invalide</p>
+       @if (emailField.hasError('required')) {
             <p>Email obligatoire</p>
-        }
-        @if (emailField.hasError('minlength')) {
-            @let emailError = emailField.getError('minlength');
-            <p>Vous avez mis 
-                {{ emailError.actualLength }} 
-                caractères, 
-                {{ emailError.requiredLength }} 
-                caractères obligatoires</p>
-        }
+       } 
+       @if (emailField.hasError('minlength')) {
+            <p>...</p>
+       } 
+       @if (emailField.hasError('domain')) {
+            <p>{{ emailField.getError('domain') }} est interdit !</p>
+       }
     }
 
     <label>Email</label>
-    <input type="text" name="email" ngModel #emailField="ngModel" required minlength="2">
+    <input type="text" [formControl]="emailField">
 
     <label>Mot de passe</label>
-    <input type="password" name="password" ngModel>
+    <input type="password" [formControl]="passwordField">
 
     <button>Connexion</button>
 </form>
