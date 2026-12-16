@@ -50,4 +50,8 @@ export class Users {
   scrollToUser() {
      this.el()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
+
+  deleteUser(id: number) {
+     this.userService.delete(id).subscribe()
+  }
 }

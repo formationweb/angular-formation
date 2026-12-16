@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { Component, input, output } from "@angular/core";
 import { User } from "../core/interfaces/user";
 
 @Component({
@@ -10,10 +10,12 @@ import { User } from "../core/interfaces/user";
             <p>{{ user().email }}</p>
             <ng-content />
             <ng-content select="footer" />
+            <button (click)="onDelete.emit(user().id)">Supprimer</button>
         </article>
     `
 })
 export class UserCard {
     //readonly user = input<User>({} as User)
     readonly user = input.required<User>()
+    readonly onDelete = output<number>()
 }

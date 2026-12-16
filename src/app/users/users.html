@@ -18,7 +18,7 @@
 <app-loader [loading]="false">
      @for (u of usersFiltered() ; track u.id) {
           <div #cardRef>
-               <app-user-card [user]="u">
+               <app-user-card [user]="u" (onDelete)="deleteUser($event)">
                     <header>un titre</header>
                     <footer>pied de carte</footer>
                     <div>
