@@ -1,5 +1,6 @@
 import { Component, input, output } from "@angular/core";
 import { User } from "../core/interfaces/user";
+import { RouterLink } from "@angular/router";
 
 @Component({
     selector: 'app-user-card',
@@ -11,8 +12,10 @@ import { User } from "../core/interfaces/user";
             <ng-content />
             <ng-content select="footer" />
             <button (click)="onDelete.emit(user().id)">Supprimer</button>
+            <button [routerLink]="['user', user().id]">Modifier</button>
         </article>
-    `
+    `,
+    imports: [RouterLink]
 })
 export class UserCard {
     //readonly user = input<User>({} as User)

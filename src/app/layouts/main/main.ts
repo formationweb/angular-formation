@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { Navbar } from '../../navbar/navbar';
 import { Users } from '../../users/users';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Navbar, Users],
+  imports: [Navbar, Users, RouterOutlet],
   selector: 'app-main',
   template: `
     <app-navbar />
-    <app-users />
+    <router-outlet />
   `
 })
 export class Main {}
