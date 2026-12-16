@@ -1,0 +1,7 @@
+.error {
+    background-color: red;
+}
+
+input.ng-invalid {
+    background-color: red;
+}

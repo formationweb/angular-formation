@@ -7,6 +7,9 @@
        } 
        @if (emailField.hasError('minlength')) {
             <p>...</p>
+       }
+       @if (form.hasError('test')) {
+            <p>test</p>
        } 
        @if (emailField.hasError('domain')) {
             <p>{{ emailField.getError('domain') }} est interdit !</p>

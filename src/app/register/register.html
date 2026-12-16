@@ -1,0 +1,23 @@
+<form (submit)="register()" [formGroup]="form">
+
+    @if (form.invalid && submitting()) {
+       <p>Formulaire invalide</p>
+       @if (emailField.hasError('required')) {
+            <p>Email obligatoire</p>
+       } 
+       @if (form.hasError('passwordMatch')) {
+            <p>Mot de passe n'est pas égal au mot de passe confirmé</p>
+       } 
+    }
+
+    <label>Email</label>
+    <input type="text" [formControl]="emailField" >
+
+    <label>Mot de passe</label>
+    <input type="password" [formControl]="passwordField">
+
+    <label>Confirmer Mot de passe</label>
+    <input type="password" [formControl]="confirmPasswordField">
+
+    <button>Connexion</button>
+</form>

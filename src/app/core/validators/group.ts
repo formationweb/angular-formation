@@ -1,6 +1,6 @@
-import { AbstractControl } from "@angular/forms";
+import { AbstractControl, FormGroup } from "@angular/forms";
 
-export function groupValidator(group: AbstractControl): { test: boolean } | null {
-    const email = group.get('email')
-    return email?.value.endsWith('gmail.com') ? { test: true } : null
+export function groupValidator(group: AbstractControl<FormGroup>): { test: boolean } | null {
+    const email = group.get<string>('email')
+    return email?.value.endsWith('hotmail.com') ? { test: true } : null
 } 

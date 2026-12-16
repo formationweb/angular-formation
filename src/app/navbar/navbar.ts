@@ -8,6 +8,7 @@ import { RouterLink } from "@angular/router";
         <h1>Navbar</h1>
         <app-search [userName]="firstName()" (onSearch)="listenSearch($event)" />
         <button routerLink="/login">Se connecter</button>
+        <button routerLink="/register">S'inscrire</button>
     `,
     imports: [Search, RouterLink],
 })
