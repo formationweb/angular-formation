@@ -1,4 +1,15 @@
 <form (submit)="login($event)">
+
+    @if (invalid()) {
+        <p>Formulaire invalide</p>
+        <!-- @if (loginForm.email().errors()[0]) {
+            <p>{{ loginForm.email().errors()[0].message }}</p>
+        } -->
+            @for (error of loginForm.email().errors() ; track error.kind) {
+                <p>{{ error.message }}</p>
+            }
+    }
+
     <label>Email</label>
     <input type="text" [formField]="loginForm.email">
 

@@ -1,5 +1,5 @@
-import { Component, effect, signal } from '@angular/core';
-import { form, FormField } from '@angular/forms/signals';
+import { Component, computed, effect, signal } from '@angular/core';
+import { email, form, FormField, minLength, required, validate } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField],
@@ -13,11 +13,27 @@ export class Login {
     password: ''
   })
 
-  protected readonly loginForm = form(this.loginModel)
+  protected readonly loginForm = form(this.loginModel, (path) => {
+    required(path.email, {
+      message: 'Email obligatoire'
+    })
+    required(path.password)
+    email(path.email, {
+      message: 'Email Invalide'
+    })
+    minLength(path.email, 2)
+    validate(path.email, (field) => {
+       return field
+        .value()
+        .endsWith('gmail.com') ? { kind: 'domain', message: 'gmail est interdit'} : undefined
+    })
+  })
+
+  protected readonly invalid = computed(() => this.loginForm().invalid())
 
   constructor() {
     effect(() => {
-       console.log(this.loginModel())
+       console.log()
     })
   }
 
