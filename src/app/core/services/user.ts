@@ -24,6 +24,10 @@ export class UserService {
         )
     }
 
+    delete(id: number) {
+        return this.http.delete<void>(this.url + '/' + id)
+    }
+
     setNameSearch(name: string) {
          this._nameSearch.set(name)
     }
