@@ -33,4 +33,10 @@ export class Register {
     if (this.form.invalid) return
     console.log(this.form.value)
   }
+
+  constructor() {
+      this.emailField.valueChanges.subscribe((val) => {
+        console.log(val)
+      })
+  }
 }

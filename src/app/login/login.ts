@@ -1,36 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { domainValidator } from '../core/validators/domain';
-import { groupValidator } from '../core/validators/group';
+import { Component, effect, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [FormField],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
-  protected readonly emailField = new FormControl('', {
-    validators: [
-      Validators.required,
-      Validators.minLength(3),
-      domainValidator('hotmail.com')
-    ],
-    nonNullable: true
+  protected readonly loginModel = signal({
+    email: '',
+    password: ''
   })
-  protected readonly passwordField = new FormControl('')
-  protected readonly form = new FormGroup({
-    email: this.emailField,
-    password: this.passwordField 
-  }, {
-    validators: [
-      groupValidator
-    ]
-  })
-  protected readonly submitting = signal(false)
 
-  login() {
-    this.submitting.set(true)
-    console.log(this.form.value.email)
+  protected readonly loginForm = form(this.loginModel)
+
+  constructor() {
+    effect(() => {
+       console.log(this.loginModel())
+    })
+  }
+
+  login(event: SubmitEvent) {
+    event.preventDefault()
+   
   }
 }

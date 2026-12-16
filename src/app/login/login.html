@@ -1,26 +1,9 @@
-<form (submit)="login()" [formGroup]="form">
-
-    @if (form.invalid && submitting()) {
-       <p>Formulaire invalide</p>
-       @if (emailField.hasError('required')) {
-            <p>Email obligatoire</p>
-       } 
-       @if (emailField.hasError('minlength')) {
-            <p>...</p>
-       }
-       @if (form.hasError('test')) {
-            <p>test</p>
-       } 
-       @if (emailField.hasError('domain')) {
-            <p>{{ emailField.getError('domain') }} est interdit !</p>
-       }
-    }
-
+<form (submit)="login($event)">
     <label>Email</label>
-    <input type="text" [formControl]="emailField">
+    <input type="text" [formField]="loginForm.email">
 
     <label>Mot de passe</label>
-    <input type="password" [formControl]="passwordField">
+    <input type="password" [formField]="loginForm.password">
 
     <button>Connexion</button>
 </form>
