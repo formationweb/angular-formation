@@ -15,7 +15,27 @@
 }
 <button (click)="scrollToUser()">Scroll To user</button>
 
-<app-loader [loading]="false">
+<form (submit)="createUser(formRef)" #formRef="ngForm">
+
+    @if (formRef.invalid && formRef.submitted) {
+        <p>Formulaire invalide</p>
+        @if (emailField.hasError('required')) {
+            <p>Email obligatoire</p>
+        }
+    }
+
+    <label>Email</label>
+    <input type="text" name="email" ngModel #emailField="ngModel" required minlength="2">
+
+    <label>Nom</label>
+    <input type="text" name="name" ngModel>
+
+    <button 
+     [aria-busy]="loadingCreate()" 
+     [disabled]="loadingCreate()">Créer utilisateur</button>
+</form>
+
+<app-loader [loading]="loading()">
      @for (u of usersFiltered() ; track u.id) {
           <div #cardRef>
                <app-user-card [user]="u" (onDelete)="deleteUser($event)">
