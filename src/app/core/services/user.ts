@@ -29,6 +29,10 @@ export class UserService {
         )
     }
 
+    getUser(id: number): Observable<User> {
+        return this.http.get<User>(this.url + '/' + id)
+    }
+
     delete(id: number): Observable<void> {
         return this.http.delete<void>(this.url + '/' + id).pipe(
             tap(() => {
