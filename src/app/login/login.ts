@@ -1,5 +1,7 @@
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { email, form, FormField, minLength, required, validate } from '@angular/forms/signals';
+import { AuthService } from '../core/services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormField],
@@ -8,6 +10,8 @@ import { email, form, FormField, minLength, required, validate } from '@angular/
   templateUrl: './login.html',
 })
 export class Login {
+  private auth = inject(AuthService)
+  private router = inject(Router)
   protected readonly loginModel = signal({
     email: '',
     password: ''
@@ -39,6 +43,8 @@ export class Login {
 
   login(event: SubmitEvent) {
     event.preventDefault()
-   
+    this.auth.login(this.loginModel()).subscribe(() => {
+      this.router.navigateByUrl('/')
+    })
   }
 }

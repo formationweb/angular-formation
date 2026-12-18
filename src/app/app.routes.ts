@@ -1,18 +1,19 @@
 import { Routes } from "@angular/router";
 import { Login } from "./login/login";
-import { Main } from "./layouts/main/main";
 import { Register } from "./register/register";
 import { Users } from "./users/users";
 import { UserEdit } from "./user-edit/user-edit";
+import { authGuard } from "./core/guards/auth";
 
 export const routes: Routes = [
     {
         path: '',
-        component: Main,
+        loadComponent: () => import('./layouts/main/main').then((mod) => mod.Main),
+        canActivateChild: [authGuard],
         children: [
             {
                 path: '',
-                component: Users
+                component: Users,
             },
             {
                 path: 'user/:id',
