@@ -13,6 +13,7 @@ import { ConfirmDirective } from "../core/directives/confirm";
             <ng-content />
             <ng-content select="footer" />
             <button 
+                test-delete
                 (onConfirm)="onDelete.emit(user().id)" 
                 confirm="Etes vous sur ..."
                 [confirmUsername]="user().name"

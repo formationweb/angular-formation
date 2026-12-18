@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { Mytest } from './mytest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -9,6 +10,7 @@ describe('Tester Mytest component', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Mytest],
+      providers: [provideRouter([])]
     }).compileComponents();
     fixture = TestBed.createComponent(Mytest);
     fixture.detectChanges();
@@ -16,7 +18,8 @@ describe('Tester Mytest component', () => {
     el = fixture.nativeElement;
   });
 
-  it('Est ce titre == "Mon App"', () => {
+  it('affiche le nom', () => {
+    window.confirm = () => true 
     //  const h1 = el.querySelector('h1')
     //  expect(h1?.textContent).toBe('Mon App')
     expect(el.textContent).toContain('Mon App');
