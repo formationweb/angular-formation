@@ -1,16 +1,16 @@
 <h1>{{ user.value().name }}</h1>
 
-<form (submit)="editUser()" [formGroup]="form">
+<form (submit)="editUser($event)">
 
 
     <label>Email</label>
-    <input type="text" [formControl]="emailField">
+    <input type="text" [formField]="editForm.email">
 
     <label>Nom</label>
-    <input type="text" formControlName="name">
+    <input type="text" [formField]="editForm.name">
 
     <label>Username</label>
-    <input type="text" formControlName="username">
+    <input type="text" [formField]="editForm.username">
 
     <button>Modifier utilisateur</button>
 </form>

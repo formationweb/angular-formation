@@ -1,0 +1,16 @@
+<h1>{{ user.value().name }}</h1>
+
+<form (submit)="editUser()" [formGroup]="form">
+
+
+    <label>Email</label>
+    <input type="text" [formControl]="emailField">
+
+    <label>Nom</label>
+    <input type="text" formControlName="name">
+
+    <label>Username</label>
+    <input type="text" formControlName="username">
+
+    <button>Modifier utilisateur</button>
+</form>
