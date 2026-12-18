@@ -3,15 +3,18 @@ import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../core/services/user';
 import { User } from '../core/interfaces/user';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { tap } from 'rxjs';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-user-edit',
   styleUrl: './user-edit.css',
   templateUrl: './user-edit.html',
 })
 export class UserEdit {
   private userService = inject(UserService)
+  private builder = inject(FormBuilder)
   // private route = inject(ActivatedRoute)
 
   // constructor() {
@@ -32,11 +35,29 @@ export class UserEdit {
   //   })
   // }
 
-  user = rxResource({
+  protected readonly user = rxResource({
     params: () => this.id(),
     stream: ({ params }) => {
       return this.userService.getUser(params)
     },
     defaultValue: {} as  User
   })
+
+  protected readonly emailField = new FormControl('')
+  protected readonly form = this.builder.group({
+    email: this.emailField,
+    name: '',
+    username: ''
+  })
+
+  constructor() {
+    effect(() => {
+       //this.emailField.setValue(this.user.value().email)
+       this.form.patchValue(this.user.value())
+    })
+  }
+
+  editUser() {
+    console.log(this.form.value)
+  }
 }

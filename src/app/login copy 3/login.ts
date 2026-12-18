@@ -29,6 +29,12 @@ export class Login {
   })
   protected readonly submitting = signal(false)
 
+  constructor() {
+    setTimeout(() => {
+      this.emailField.setValue('foefe')
+    }, 1000)
+  }
+
   login() {
     this.submitting.set(true)
     console.log(this.form.value.email)

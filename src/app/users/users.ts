@@ -91,6 +91,7 @@ export class Users  {
     this.loadingCreate.set(true)
     this.userService.create(form.value).subscribe(() => {
       this.loadingCreate.set(false)
+      form.resetForm()
     })
   }
 
