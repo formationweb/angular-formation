@@ -8,6 +8,8 @@ export type UserPayload = {
     name: string
 }
 
+export type UserUpdatePayload = UserPayload & { username: string }
+
 @Injectable({
   providedIn: 'root',
 })
@@ -49,6 +51,10 @@ export class UserService {
                 this._users.set([ ...this._users(), user ])
             })
         )
+    }
+
+    update(id: number, payload: UserUpdatePayload): Observable<User> {
+         return this.http.put<User>(this.url + '/' + id, payload)
     }
 
     setNameSearch(name: string) {

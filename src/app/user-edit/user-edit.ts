@@ -1,6 +1,6 @@
 import { Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { UserService } from '../core/services/user';
+import { UserService, UserUpdatePayload } from '../core/services/user';
 import { User } from '../core/interfaces/user';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -43,7 +43,9 @@ export class UserEdit {
     defaultValue: {} as  User
   })
 
-  protected readonly emailField = new FormControl('')
+  protected readonly emailField = new FormControl('', {
+    nonNullable: true
+  })
   protected readonly form = this.builder.group({
     email: this.emailField,
     name: '',
@@ -58,6 +60,9 @@ export class UserEdit {
   }
 
   editUser() {
-    console.log(this.form.value)
+     this.userService.update(this.id(), this.form.value as UserUpdatePayload).subscribe((user) => {
+        this.user.value.set(user)
+       //this.user.reload()
+     })
   }
 }
