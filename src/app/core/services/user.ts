@@ -2,6 +2,7 @@ import { computed, inject, Injectable, Service, signal } from '@angular/core';
 import { User } from '../interfaces/user';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export type UserPayload = {
     email: string
@@ -17,7 +18,7 @@ export class UserService {
     private http = inject(HttpClient)
     private _users = signal<User[]>([])
     private _nameSearch = signal('')
-    readonly url = 'https://jsonplaceholder.typicode.com/users'
+    readonly url = environment.baseUrl + '/users'
     usersSearched = computed(() => {
         return this._users().filter(user => user.name.includes(this._nameSearch()))
     })
