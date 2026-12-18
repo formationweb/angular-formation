@@ -1,4 +1,4 @@
-import { Directive, input } from "@angular/core";
+import { Directive, input, output } from "@angular/core";
 
 @Directive({
     selector: '[confirm]',
@@ -7,13 +7,14 @@ import { Directive, input } from "@angular/core";
     }
 })
 export class ConfirmDirective {
-    message = input('', {
+    readonly message = input('', {
         alias: 'confirm'
     })
-    confirmUsername = input('')
+    readonly confirmUsername = input('')
+    readonly onConfirm = output()
 
     openDialog() {
         const bool = window.confirm(this.message() + '...' + this.confirmUsername())
-        console.log(bool)
+        if (bool) this.onConfirm.emit()
     }
 }
