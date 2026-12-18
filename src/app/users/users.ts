@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, resource, signal, viewChildren } from '@angular/core';
+import { Component, computed, DestroyRef, ElementRef, inject, OnDestroy, resource, signal, viewChildren } from '@angular/core';
 import { UserCard } from './user-card';
 import { User } from '../core/interfaces/user';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -6,16 +6,18 @@ import { Loader } from '../atomics/loader';
 import { PluralPipe } from '../core/pipes/plural';
 import { Opacity } from '../atomics/opacity';
 import { UserService } from '../core/services/user';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { httpResource } from '@angular/common/http';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-users',
   templateUrl: './users.html',
   imports: [UserCard, FormsModule, Loader, PluralPipe, Opacity],
 })
-export class Users {
+export class Users  {
   private userService = inject(UserService)
+  private destroyRef = inject(DestroyRef)
   protected readonly users = this.userService.usersSearched
 
   protected readonly extSelected = signal('')
@@ -32,6 +34,7 @@ export class Users {
   protected readonly indexError = computed(() => !this.el())
   protected readonly loadingCreate = signal(false)
   protected readonly loading = signal(true)
+  //private subscription: Subscription
 
   // protected readonly usersList = rxResource({
   //    stream: () => {
@@ -42,10 +45,35 @@ export class Users {
   //protected readonly usersList = httpResource<User[]>(() => 'https://jsonplaceholder.typicode.com/users')
 
   constructor() {
-    this.userService.fetchAllUsers().subscribe(() => {
-      this.loading.set(false)
+    this.userService.fetchAllUsers()
+    .pipe(
+      takeUntilDestroyed()
+    )
+    .subscribe({
+      next: () => {
+        this.loading.set(false)
+      },
+      error: (err) => {
+        console.log(err)
+      }
     })
+    // this.subscription = interval(1000).subscribe((nb) => {
+    //   console.log(nb)
+    // })
+    
   }
+
+  counter = toSignal(interval(1000))
+
+  // counter() {
+  //   interval(1000)
+  //   .pipe(
+  //     takeUntilDestroyed(this.destroyRef)
+  //   )
+  //   .subscribe((nb) => {
+
+  //   })
+  // }
   
   listenOpacity(opacity: number) {
     console.log(opacity)
@@ -65,4 +93,8 @@ export class Users {
       this.loadingCreate.set(false)
     })
   }
+
+  // ngOnDestroy(): void {
+  //   this.subscription.unsubscribe()
+  // }
 }

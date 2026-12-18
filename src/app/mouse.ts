@@ -1,4 +1,5 @@
-import { Component, effect, ElementRef, viewChild, signal, computed } from '@angular/core';
+import { Component, effect, ElementRef, viewChild, signal, computed, inject, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, fromEvent, map } from 'rxjs';
 
 @Component({
@@ -15,6 +16,7 @@ export class Mouse {
     protected readonly position = signal({ x: 0, y: 0 })
     protected readonly zone = viewChild<ElementRef<HTMLDivElement>>('zone')
     protected readonly hot = computed(() => this.position().x > 200 && this.position().y > 100)
+    private destroyRef = inject(DestroyRef)
 
     constructor() {
         effect(() => {
@@ -22,6 +24,7 @@ export class Mouse {
             if (!zone) return
             fromEvent<MouseEvent>(zone, 'mousemove')
                 .pipe(
+                    takeUntilDestroyed(this.destroyRef),
                     filter(event => event.offsetX > 100),
                     map(event => {
                         return {
